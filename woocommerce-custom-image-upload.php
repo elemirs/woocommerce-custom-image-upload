@@ -3,7 +3,7 @@
  * Plugin Name: WooCommerce: Emir Edition-1
  * Plugin URI: https://example.com
  * Description: Sepete ekleme sırasında özel görsel yükleme özelliği ekler
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: Your Name
  * Author URI: https://example.com
  * Text Domain: wc-custom-image-upload
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Plugin version
-define('WC_CUSTOM_IMAGE_UPLOAD_VERSION', '1.0.5');
+define('WC_CUSTOM_IMAGE_UPLOAD_VERSION', '1.0.6');
 define('WC_CUSTOM_IMAGE_UPLOAD_PATH', plugin_dir_path(__FILE__));
 define('WC_CUSTOM_IMAGE_UPLOAD_URL', plugin_dir_url(__FILE__));
 
@@ -481,7 +481,7 @@ class WC_Custom_Image_Upload {
         $custom_image = $item->get_meta('Örnek Görsel');
         if ($custom_image) {
             echo '<div class="custom-image-display" style="margin-top: 10px;">';
-            echo '<img src="' . esc_url($custom_image) . '" style="max-width: 150px; height: auto; border: 1px solid #ddd; border-radius: 4px; padding: 5px;" />';
+            echo '<img src="' . esc_url($custom_image) . '" style="max-width: 100px; max-height: 100px; width: 100px; height: 100px; object-fit: cover; border: 1px solid #ddd; border-radius: 4px; padding: 5px; display: block;" />';
             echo '</div>';
         }
     }
