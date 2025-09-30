@@ -3,7 +3,7 @@
  * Plugin Name: WooCommerce: Emir Edition-1
  * Plugin URI: https://example.com
  * Description: Sepete ekleme sırasında özel görsel yükleme özelliği ekler
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: Your Name
  * Author URI: https://example.com
  * Text Domain: wc-custom-image-upload
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Plugin version
-define('WC_CUSTOM_IMAGE_UPLOAD_VERSION', '1.0.6');
+define('WC_CUSTOM_IMAGE_UPLOAD_VERSION', '1.0.7');
 define('WC_CUSTOM_IMAGE_UPLOAD_PATH', plugin_dir_path(__FILE__));
 define('WC_CUSTOM_IMAGE_UPLOAD_URL', plugin_dir_url(__FILE__));
 
@@ -260,10 +260,13 @@ class WC_Custom_Image_Upload {
                 <div class="image-container">
                     <img src="<?php echo esc_url($item->image_url); ?>" alt="Order Image" loading="lazy">
                     <div class="image-overlay">
-                        <a href="<?php echo esc_url($item->image_url); ?>" target="_blank" class="view-full">
+                        <a href="<?php echo esc_url($order_url); ?>" target="_blank" class="view-order" title="<?php _e('Sipariş Detayları', 'wc-custom-image-upload'); ?>">
+                            <span class="dashicons dashicons-admin-page"></span>
+                        </a>
+                        <a href="<?php echo esc_url($item->image_url); ?>" target="_blank" class="view-full" title="<?php _e('Görseli Görüntüle', 'wc-custom-image-upload'); ?>">
                             <span class="dashicons dashicons-visibility"></span>
                         </a>
-                        <a href="<?php echo esc_url($item->image_url); ?>" download class="download-image">
+                        <a href="<?php echo esc_url($item->image_url); ?>" download class="download-image" title="<?php _e('Görseli İndir', 'wc-custom-image-upload'); ?>">
                             <span class="dashicons dashicons-download"></span>
                         </a>
                     </div>
